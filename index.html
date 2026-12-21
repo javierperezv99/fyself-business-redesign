@@ -162,31 +162,19 @@
 }
 
 
-/* La portada define la altura común: las demás pantallas se adaptan a ella. */
-.carousel {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-}
-.slide-one, .slide-one.active {
-  display: grid;
-  grid-area: 1 / 1;
-  visibility: hidden;
-}
-.slide-one.active { visibility: visible; }
-.slide:not(.slide-one).active {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-}
-.slide:not(.slide-one) .slide-inner {
-  height: auto;
-  min-height: 100%;
-}
-@media (max-width: 640px) {
-  .slide-one, .slide-one.active { display: block; }
-  .slide:not(.slide-one).active { display: block; }
+/* Cada pantalla ajusta su altura al contenido: un solo desplazamiento para toda la página. */
+.carousel { position: relative; display: flex; flex-direction: column; }
+.slide.active { position: relative; overflow: visible; }
+.slide .slide-inner { height: auto; min-height: 100%; }
+/* Reservar espacio para los iconos de las tarjetas de socios en móvil. */
+@media (max-width: 640px) { .partner p { padding-right: 44px; } .project p { max-width: 66%; } }
+/* La cabecera también cabe en teléfonos de 320 px de ancho. */
+@media (max-width: 380px) {
+  .topbar { padding-left: 8px; padding-right: 8px; }
+  .brand { font-size: 14px; gap: 4px; }
+  .brandmark { width: 22px; height: 22px; }
+  .top-actions { gap: 4px; }
+  .top-actions .btn { font-size: 10px; padding: 7px 6px; }
 }
 
 
@@ -215,7 +203,7 @@
 <section aria-label="Pantalla 5 de 6" class="slide slide-five"><div class="slide-inner"><div class="copy"><span class="eyebrow">Proyectos estratégicos</span><h1>Desarrolla con nosotros la próxima generación de soluciones <span class="accent">conversacionales.</span></h1><p>Colabora con FySelf en la implementación y validación de aplicaciones especializadas. Conecta nuestra tecnología con tu experiencia y capacidad de ejecución sectorial.</p><div class="actions"><button class="btn primary toast-action">Proponer colaboración</button><button class="btn toast-action">Contactar con el equipo</button></div></div><div class="project-stack"><article class="project"><span class="sector">Salud</span><h2>Doctor TwinH</h2><p>Tecnología conversacional para salud. Implementación y validación con clínicas, profesionales e instituciones sanitarias.</p><div class="project-art"><picture class="project-art-picture"><source media="(max-width: 700px)" srcset="assets/05-doctor-twinh-mobile.webp"/><img alt="Una paciente conversa con personal médico en una consulta con computadora." decoding="async" height="933" loading="lazy" src="assets/05-doctor-twinh.webp" width="1400"/></picture></div></article><article class="project"><span class="sector">Deporte</span><h2>TwinH Sport</h2><p>Gemelos humanos digitales en el deporte. Colaboración con clubes, organizaciones y empresas para definir y validar aplicaciones.</p><div class="project-art"><picture class="project-art-picture"><img src="assets/twinh-sport-cc0.jpg" alt="Atleta corriendo una media maratón" loading="lazy"/></picture></div></article></div></div></section>
 <section aria-label="Pantalla 6 de 6" class="slide slide-six"><div class="slide-inner"><div class="login-intro"><div class="copy"><span class="eyebrow">Acceso a FySelf Business</span><h1>Una identidad.<br/>Un mundo de <span class="accent">oportunidades.</span></h1><p>Accede al centro de negocios del ecosistema FySelf. Descubre soluciones empresariales, servicios y oportunidades de colaboración.</p><p style="font-weight:750;color:#141d4c;margin-top:26px">¿Necesitas hablar con nuestro equipo?</p><div class="actions"><button class="btn toast-action">Contactar con el equipo</button></div></div><div class="login-illustration"><picture class="login-photo"><source media="(max-width: 700px)" srcset="assets/06-acceso-equipo-mobile.webp"/><img alt="Dos compañeros trabajan juntos con sus computadoras portátiles." decoding="async" height="933" loading="lazy" src="assets/06-acceso-equipo.webp" width="1400"/></picture></div></div><div class="access-cards"><article class="access-card"><span class="eyebrow">Ya tengo cuenta</span><h3>Accede con tu identidad FySelf</h3><p>Utiliza tus credenciales habituales.</p><button class="btn toast-action">Iniciar sesión</button><div class="access-art access-art-existing"><picture class="access-photo-picture"><img src="assets/07-acceso-cuenta-existente.webp" alt="Una profesional trabaja con una computadora portátil en su escritorio." loading="eager" decoding="async"/></picture></div></article><article class="access-card"><span class="eyebrow">Soy nuevo en FySelf</span><h3>Crea tu cuenta FySelf</h3><p>Una misma cuenta para el entorno personal y Business.</p><button class="btn primary toast-action">Crear cuenta</button><div class="access-art access-art-new"><picture class="access-photo-picture"><img src="assets/08-acceso-cuenta-nueva.webp" alt="Una profesional dibuja un diagrama en una pizarra." loading="eager" decoding="async"/></picture></div></article></div></div></section>
 </main><footer class="bottom"><div class="counter"><span id="count">01 / 06</span><button class="nav-btn prev" type="button">← Anterior</button></div><div aria-label="Seleccionar sección" class="pagination"><button aria-label="Ir a la sección 1" class="dot active" data-go="0" type="button"></button><button aria-label="Ir a la sección 2" class="dot" data-go="1" type="button"></button><button aria-label="Ir a la sección 3" class="dot" data-go="2" type="button"></button><button aria-label="Ir a la sección 4" class="dot" data-go="3" type="button"></button><button aria-label="Ir a la sección 5" class="dot" data-go="4" type="button"></button><button aria-label="Ir a la sección 6" class="dot" data-go="5" type="button"></button></div><button class="nav-btn next" type="button">Siguiente  →</button></footer></div><div aria-live="polite" class="toast" role="status">Vista previa local: los accesos no están conectados.</div>
-<script>(()=>{const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')],prev=document.querySelector('.nav-btn.prev'),next=document.querySelector('.nav-btn.next'),count=document.querySelector('#count');let i=0,x=0;function show(n){i=Math.max(0,Math.min(5,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));dots.forEach((d,k)=>d.classList.toggle('active',k===i));prev.disabled=i===0;next.textContent=i===5?'Volver al inicio  ⌂':'Siguiente  →';count.textContent=String(i+1).padStart(2,'0')+' / 06';}prev.addEventListener('click',()=>show(i-1));next.addEventListener('click',()=>show(i===5?0:i+1));dots.forEach(d=>d.addEventListener('click',()=>show(+d.dataset.go)));document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);if(e.key==='Home')show(0);});document.querySelector('.carousel').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});document.querySelector('.carousel').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45)show(i+(dx>0?1:-1));},{passive:true});document.querySelectorAll('.toast-action').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.toast');t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),1900)}));show(0);})();</script>
+<script>(()=>{const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')],prev=document.querySelector('.nav-btn.prev'),next=document.querySelector('.nav-btn.next'),count=document.querySelector('#count');let i=0,x=0;function show(n){const previous=i;i=Math.max(0,Math.min(5,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));dots.forEach((d,k)=>d.classList.toggle('active',k===i));prev.disabled=i===0;next.textContent=i===5?'Volver al inicio  ⌂':'Siguiente  →';count.textContent=String(i+1).padStart(2,'0')+' / 06';if(i!==previous)window.scrollTo(0,0);}prev.addEventListener('click',()=>show(i-1));next.addEventListener('click',()=>show(i===5?0:i+1));dots.forEach(d=>d.addEventListener('click',()=>show(+d.dataset.go)));document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);if(e.key==='Home')show(0);});document.querySelector('.carousel').addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});document.querySelector('.carousel').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45)show(i+(dx>0?1:-1));},{passive:true});document.querySelectorAll('.toast-action').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.toast');t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),1900)}));show(0);})();</script>
 <!-- Fuentes de las fotografías CC0 (las variantes móviles proceden de las mismas fotos):
      Portada: Startup Stock Photos, https://isorepublic.com/photo/team-meeting/
      Soluciones: Kristin Hardwick, https://negativespace.co/people-meeting-laptop/
