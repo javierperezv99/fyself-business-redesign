@@ -447,7 +447,7 @@ a.btn { display:inline-block; text-align:center; text-decoration:none; }
     if(!touchSwipe.active){
       if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)*1.12){touchSwipe=null;return;}
       if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.12)return;
-      const target=i+Math.sign(dx);
+      const target=i-Math.sign(dx);
       if(target<0||target>=slides.length){touchSwipe=null;return;}
       touchSwipe.active=true;touchSwipe.slide=slides[i];
       touchSwipe.slide.style.animation='none';touchSwipe.slide.style.transition='none';
@@ -459,9 +459,9 @@ a.btn { display:inline-block; text-align:center; text-decoration:none; }
     const state=touchSwipe;touchSwipe=null;
     if(!state.active)return;
     const t=e.changedTouches[0],dx=t.clientX-state.x,dy=t.clientY-state.y;
-    const threshold=Math.max(36,Math.min(48,innerWidth*.1)),direction=Math.sign(dx),target=i+direction;
+    const threshold=Math.max(36,Math.min(48,innerWidth*.1)),direction=-Math.sign(dx),target=i+direction;
     state.slide.style.animation='';state.slide.style.transition='';state.slide.style.transform='';
-    if(Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.12&&target>=0&&target<slides.length)show(target);
+    if(Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.12&&target>=0&&target<slides.length){show(target);slides[target].classList.toggle('from-right',dx<0);}
     else resetTouchSlide(state.slide);
   },{passive:true});
   carousel.addEventListener('touchcancel',()=>{
