@@ -301,6 +301,135 @@ a.btn { display:inline-block; text-align:center; text-decoration:none; }
   .top-actions .btn { padding:7px 5px; font-size:9px; }
   .top-actions .lang-toggle { min-width:30px; }
 }
+
+/* FySelf Business: diapositivas móviles sin scroll vertical */
+@media (max-width: 640px) {
+  html, body { width:100%; height:100%; min-height:0; overflow:hidden; overscroll-behavior:none; }
+  .site { height:100vh; height:100dvh; min-height:0; overflow:hidden; }
+  .topbar { height:44px; flex:0 0 44px; min-height:44px; padding:0 8px; gap:4px; }
+  .brand { font-size:clamp(11px,3.2vw,13px); gap:3px; }
+  .brandmark { width:21px; height:21px; }
+  .top-actions { gap:3px; }
+  .top-actions .btn { padding:4px 6px; font-size:clamp(8px,2.45vw,10px); line-height:1.1; border-radius:7px; }
+  .top-actions .lang-toggle { min-width:25px; padding-inline:5px; }
+  .carousel { min-height:0; flex:1 1 0; overflow:hidden; display:flex; }
+  .slide, .slide.active { flex:1 1 auto; min-height:0; height:100%; }
+  .slide.active { display:block; overflow:hidden; }
+  .slide-inner { height:100%; min-height:0; max-height:100%; padding:8px 12px; display:flex!important; flex-direction:column; align-items:stretch; justify-content:space-evenly; gap:6px; }
+  .slide .copy { display:flex; flex:0 0 auto; flex-direction:column; align-items:stretch; min-width:0; min-height:0; }
+  .slide .copy .eyebrow { font-size:10px; line-height:1.1; margin:0 0 4px; }
+  .slide .copy .eyebrow:after { width:30px; height:2px; margin-top:4px; }
+  .slide .copy h1 { font-size:clamp(20px,5.4vw,23px); line-height:1.03; letter-spacing:-.035em; }
+  .slide .copy p { font-size:clamp(10.5px,2.9vw,12px); line-height:1.18; margin-top:5px; }
+  .slide .copy .highlight { font-size:clamp(10px,2.8vw,11.5px); line-height:1.17; margin-top:5px; padding-left:8px; }
+  .slide .actions { gap:4px; margin-top:6px; }
+  .slide .actions .btn { min-height:26px; padding:5px 7px; font-size:clamp(9px,2.5vw,10px); line-height:1.1; border-radius:8px; }
+  .slide .art { width:100%; min-height:0; height:clamp(70px,12vh,88px); flex:0 0 clamp(70px,12vh,88px); border-radius:14px; }
+  .slide-one .slide-inner { justify-content:space-evenly; }
+  .slide-one .art { height:clamp(112px,19vh,140px); flex-basis:clamp(112px,19vh,140px); order:0; }
+  .slide-one .art .mini-chip { min-width:0; max-width:48%; padding:5px 6px; gap:4px; border-radius:9px; font-size:8px; }
+  .slide-one .art .chip-icon { flex-basis:17px; width:17px; height:17px; }
+  .slide-one .art .chip-text strong { font-size:9px; }
+  .slide-one .art .chip-a { left:1%; top:5%; }
+  .slide-one .art .chip-c { right:1%; top:5%; }
+  .slide-one .art .chip-d { left:1%; bottom:5%; }
+  .slide-one .art .chip-b { right:1%; bottom:5%; }
+
+  .slide-two .feature-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; flex:0 0 auto; min-height:0; padding:6px; border-radius:12px; }
+  .slide-two .feature { grid-template-columns:20px 22px minmax(0,1fr); gap:4px; min-height:0; padding:5px; border-radius:9px; box-shadow:none; }
+  .slide-two .feature-icon { height:24px; border-radius:7px; font-size:14px; }
+  .slide-two .feature-num { height:22px; border-radius:7px; font-size:10px; }
+  .slide-two .feature h3 { font-size:10px; line-height:1.06; }
+  .slide-two .feature p { font-size:9px; line-height:1.08; margin-top:2px; }
+  .slide-two .copy .art { height:clamp(70px,12vh,88px); min-height:0; flex:0 0 clamp(70px,12vh,88px); margin-top:6px; border-radius:12px; }
+
+  .slide-three .partner-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; flex:0 0 auto; }
+  .slide-three .partner { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:0; padding:7px; border-radius:12px; }
+  .slide-three .partner .num { flex:0 0 22px; width:22px; height:22px; margin:0; border-radius:7px; font-size:10px; }
+  .slide-three .partner h3 { font-size:10px; line-height:1.1; margin:0 0 2px; }
+  .slide-three .partner p { font-size:9px; line-height:1.12; padding-right:15px; }
+  .slide-three .partner .icon { right:5px; bottom:2px; font-size:17px; }
+  .slide-three .copy .art { height:clamp(65px,10vh,76px); min-height:0; flex:0 0 clamp(65px,10vh,76px); margin-top:5px; border-radius:12px; }
+
+  .slide-four .step-list { flex:0 0 auto; min-height:0; gap:3px; padding:6px; border-radius:12px; }
+  .slide-four .steps-title { font-size:11px; margin:0 3px 3px; }
+  .slide-four .step { grid-template-columns:24px minmax(0,1fr) 18px; gap:4px; min-height:0; padding:4px; border-radius:9px; }
+  .slide-four .step+.step { margin-top:0; }
+  .slide-four .step .num { height:22px; border-radius:7px; font-size:10px; }
+  .slide-four .step strong { font-size:10px; line-height:1.08; }
+  .slide-four .step span { font-size:9px; line-height:1.12; margin-top:2px; }
+  .slide-four .step .symbol { font-size:15px; }
+  .slide-four .copy .art { height:clamp(65px,10vh,76px); min-height:0; flex:0 0 clamp(65px,10vh,76px); margin-top:5px; border-radius:12px; }
+
+  .slide-five .project-stack { display:grid; gap:5px; flex:0 0 auto; }
+  .slide-five .project { min-height:0; padding:7px; border-radius:12px; }
+  .slide-five .project .sector { font-size:9px; line-height:1.05; }
+  .slide-five .project h2 { max-width:74%; font-size:15px; line-height:1.08; margin:3px 0; }
+  .slide-five .project p { max-width:74%; font-size:9px; line-height:1.12; }
+  .slide-five .project-art { width:24%; opacity:.55; }
+
+  .slide-six .login-intro { display:flex; flex:0 0 auto; flex-direction:column; min-height:0; }
+  .slide-six .login-intro .copy { flex:0 0 auto; }
+  .slide-six .copy .contact-prompt { margin-top:6px; font-size:10.5px; }
+  .slide-six .login-illustration { width:100%; max-width:none; height:clamp(50px,9vh,66px); flex:0 0 clamp(50px,9vh,66px); aspect-ratio:auto; margin-top:5px; border-radius:10px; }
+  .slide-six .access-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; flex:0 0 auto; min-height:0; }
+  .slide-six .access-card { display:flex; flex-direction:column; align-items:flex-start; min-height:0; padding:8px; border-radius:12px; }
+  .slide-six .access-card .eyebrow { font-size:9px; line-height:1.1; margin:0 0 4px; }
+  .slide-six .access-card h3 { max-width:72%; font-size:11px; line-height:1.1; margin:3px 0; }
+  .slide-six .access-card p { max-width:72%; font-size:9px; line-height:1.12; }
+  .slide-six .access-card .btn { min-width:0; min-height:25px; margin-top:5px; padding:5px 6px; font-size:9px; line-height:1.05; }
+  .slide-six .access-art { width:23%; opacity:.5; }
+
+  .bottom { height:44px; flex:0 0 44px; grid-template-columns:auto minmax(0,1fr) auto; gap:5px; padding:0 8px; font-size:10px; }
+  .counter { display:flex; align-items:center; gap:3px; min-width:0; white-space:nowrap; font-size:10px; }
+  .counter #count { font-size:10px; }
+  .nav-btn { padding:4px 0; font-size:10px; white-space:nowrap; }
+  .pagination { justify-content:center; gap:4px; min-width:0; }
+  .dot { width:7px; height:7px; }
+}
+@media (max-width: 359px) {
+  .topbar { padding-inline:5px; }
+  .brand { font-size:10px; gap:2px; }
+  .brandmark { width:18px; height:18px; }
+  .top-actions { gap:2px; }
+  .top-actions .btn { padding:4px 4px; font-size:8px; }
+  .top-actions .lang-toggle { min-width:22px; padding-inline:4px; }
+  .slide-inner { padding-inline:9px; }
+  .bottom { padding-inline:5px; gap:3px; }
+  .counter, .counter #count, .nav-btn { font-size:9px; }
+  .pagination { gap:3px; }
+  .dot { width:6px; height:6px; }
+}
+@media (max-width: 640px) and (max-height: 670px) {
+  .topbar { height:42px; flex-basis:42px; min-height:42px; }
+  .bottom { height:42px; flex-basis:42px; }
+  .slide-inner { padding-block:5px; gap:4px; }
+  .slide-one .art { height:clamp(96px,17vh,116px); flex-basis:clamp(96px,17vh,116px); }
+  .slide-two .copy .art { height:clamp(58px,10vh,68px); flex-basis:clamp(58px,10vh,68px); }
+  .slide-three .copy .art, .slide-four .copy .art { height:clamp(54px,9vh,64px); flex-basis:clamp(54px,9vh,64px); }
+  .slide-six .login-illustration { height:clamp(42px,7vh,52px); flex-basis:clamp(42px,7vh,52px); }
+}
+
+
+@media (max-width: 640px) {
+  .slide-inner { justify-content:space-around; }
+  .slide-one .slide-inner { justify-content:space-around; }
+  .slide-one .art { height:clamp(112px,21vh,154px); flex-basis:clamp(112px,21vh,154px); }
+  .slide-two .feature h3 { font-size:clamp(10px,2.9vw,12px); }
+  .slide-two .feature p { font-size:clamp(9px,2.6vw,10.75px); }
+  .slide-three .partner h3 { font-size:clamp(10px,2.9vw,12px); }
+  .slide-three .partner p { font-size:clamp(9.5px,2.6vw,10.75px); }
+  .slide-four .step strong { font-size:clamp(10px,2.8vw,11.5px); }
+  .slide-four .step span { font-size:clamp(9.5px,2.5vw,10.5px); }
+  .slide-five .project .sector { font-size:clamp(9.5px,2.4vw,10.5px); }
+  .slide-five .project h2 { font-size:clamp(15px,4vw,16.5px); }
+  .slide-five .project p { font-size:clamp(9.5px,2.6vw,10.75px); }
+  .slide-six .access-card .eyebrow { font-size:clamp(9px,2.4vw,10px); }
+  .slide-six .access-card h3 { font-size:clamp(11px,3vw,12.5px); }
+  .slide-six .access-card p { font-size:clamp(9.5px,2.6vw,10.75px); }
+  .slide-six .access-card .btn { font-size:clamp(9px,2.5vw,10px); }
+}
+
 </style></head><body><div class="site"><header class="topbar"><div class="brand"><img alt="" aria-hidden="true" class="brandmark" src="assets/fyself-logo-300x300.webp" onerror="this.onerror=null;this.src='assets/fyself-mark-fallback.svg'"/><span>FySelf Business</span></div><div class="top-actions"><a class="btn" href="https://social.fyself.com?redirect_to=https://business.fyself.com/load">Iniciar sesión</a><a class="btn primary" href="https://social.fyself.com/signup">Crear cuenta</a><button class="btn lang-toggle" type="button" aria-label="Cambiar idioma a inglés" aria-pressed="false" title="English">EN</button></div></header><main class="carousel">
 <section aria-label="Pantalla 1 de 6" class="slide slide-one active"><div class="slide-inner"><div class="copy"><span class="eyebrow">Identidad digital · IA conversacional</span><h1>Tecnología para una nueva generación de <span class="accent">negocios.</span></h1><p>Descubre las soluciones empresariales y oportunidades comerciales del ecosistema FySelf, donde la identidad humana digital y la inteligencia conversacional crean nuevas formas de hacer negocios.</p><p class="highlight">Integra nuestra tecnología, amplía tus servicios y desarrolla nuevas oportunidades empresariales.</p><div class="actions"><a class="btn primary" href="https://social.fyself.com?redirect_to=https://business.fyself.com/load">Acceder a FySelf Business <span aria-hidden="true">→</span></a><button class="btn" type="button" data-section-go="2">Explorar oportunidades</button></div></div><div class="art"><div class="art-glow"></div><div class="mini-chip chip-a"><span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="12" r="3"/><path d="M3.5 26c.5-5 3.2-7.5 7.5-7.5s7 2.5 7.5 7.5M18.5 19c1-.9 2.2-1.3 3.7-1.3 3.7 0 5.8 2.5 6.3 6.8"/></svg></span><span class="chip-text"><strong>TwinH</strong><span>Gemelos digitales</span></span></div><div class="mini-chip chip-c"><span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 13h6l15-7v20l-15-7H4zM10 19l2.5 8h5l-3.5-9M27 11l3-2M27 16h4M27 21l3 2"/></svg></span><span class="chip-text"><strong>FYMOUS</strong><span>Interacción y publicidad</span></span></div><picture class="ref-art-picture"><source media="(max-width: 700px)" srcset="assets/01-portada-profesionales-mobile.webp"/><img alt="Profesionales colaboran alrededor de una mesa de trabajo." decoding="async" fetchpriority="high" height="933" loading="eager" src="assets/01-portada-profesionales.webp" width="1400"/></picture><div aria-hidden="true" class="art-network"><svg class="network-illustration" viewBox="0 0 1000 650" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false"><g stroke="#3447d8" stroke-width="2.2" stroke-opacity=".72"><path d="M208 114 322 166 432 110 548 174 680 112 800 168 922 112M156 244 274 292 386 230 506 300 625 224 750 292 876 230 968 282M120 386 244 430 360 370 476 440 590 362 710 424 832 364 950 422M168 530 286 572 398 512 514 582 632 510 750 570 870 510"/><path d="m208 114-52 130 118 48 48-126 110-56 120 64 116-62 120 56 122-56M322 166l-36 406 112-202-12-260M432 110l74 190-30 140 38 142M548 174l77 50-35 138 120 62-80 148M680 112l70 180 82 72-82 146M800 168l76 62-44 134 38 146M274 292l86 78 26-140 120 70 119-76 4 200 122-60 125 58"/></g><g fill="#3447d8" fill-opacity=".78"><circle cx="208" cy="114" r="8"/><circle cx="322" cy="166" r="7"/><circle cx="432" cy="110" r="9"/><circle cx="548" cy="174" r="7"/><circle cx="680" cy="112" r="9"/><circle cx="800" cy="168" r="7"/><circle cx="922" cy="112" r="8"/><circle cx="156" cy="244" r="7"/><circle cx="274" cy="292" r="9"/><circle cx="386" cy="230" r="7"/><circle cx="506" cy="300" r="10"/><circle cx="625" cy="224" r="8"/><circle cx="750" cy="292" r="9"/><circle cx="876" cy="230" r="7"/><circle cx="968" cy="282" r="8"/><circle cx="120" cy="386" r="7"/><circle cx="244" cy="430" r="9"/><circle cx="360" cy="370" r="7"/><circle cx="476" cy="440" r="8"/><circle cx="590" cy="362" r="10"/><circle cx="710" cy="424" r="8"/><circle cx="832" cy="364" r="9"/><circle cx="950" cy="422" r="7"/><circle cx="168" cy="530" r="8"/><circle cx="286" cy="572" r="7"/><circle cx="398" cy="512" r="9"/><circle cx="514" cy="582" r="7"/><circle cx="632" cy="510" r="8"/><circle cx="750" cy="570" r="9"/><circle cx="870" cy="510" r="7"/></g><g fill="#fff" fill-opacity=".9"><circle cx="208" cy="114" r="2.6"/><circle cx="432" cy="110" r="3"/><circle cx="506" cy="300" r="3.2"/><circle cx="680" cy="112" r="3"/><circle cx="590" cy="362" r="3.2"/><circle cx="832" cy="364" r="3"/><circle cx="398" cy="512" r="3"/></g></svg></div><div class="mini-chip chip-d"><span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 4 12 6-12 6-12-6 12-6ZM4 16l12 6 12-6M4 22l12 6 12-6"/></svg></span><span class="chip-text"><strong>FySelf</strong><span>Identidad y datos</span></span></div><div class="mini-chip chip-b"><span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 6h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-7 5v-5H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z"/><circle cx="11" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><circle cx="21" cy="15" r="1"/></svg></span><span class="chip-text"><strong>THE FYMOUS</strong><span>Medio conversacional</span></span></div></div></div></section>
 <section aria-label="Pantalla 2 de 6" class="slide slide-two"><div class="slide-inner"><div class="feature-list"><div class="feature"><div aria-hidden="true" class="feature-icon">◉</div><div class="feature-num">01</div><div><h3>TwinH</h3><p>Gemelos digitales profesionales</p></div></div><div class="feature"><div aria-hidden="true" class="feature-icon">⌘</div><div class="feature-num">02</div><div><h3>APIs e integraciones</h3><p>Webs, aplicaciones y licencias</p></div></div><div class="feature"><div aria-hidden="true" class="feature-icon">▶</div><div class="feature-num">03</div><div><h3>FYMOUS · THE FYMOUS</h3><p>Publicidad y contenidos interactivos</p></div></div><div class="feature"><div aria-hidden="true" class="feature-icon">▤</div><div class="feature-num">04</div><div><h3>Servicios inteligentes de datos</h3><p>Encuestas, formularios y contratos</p></div></div></div><div class="copy"><span class="eyebrow">Soluciones empresariales</span><h1>Transforma tu negocio con inteligencia <span class="accent">conversacional.</span></h1><p>Integra gemelos digitales en tus canales, automatiza interacciones y crea nuevas experiencias para tus clientes. Accede también a soluciones inteligentes de gestión de datos.</p><div class="actions"><a class="btn primary" href="https://social.fyself.com?redirect_to=https://business.fyself.com/load">Explorar soluciones <span aria-hidden="true">→</span></a><a class="btn" data-contact-link href="https://fyself.com/contacto/">Contactar con el equipo</a></div><div class="art"><picture class="ref-art-picture"><source media="(max-width: 700px)" srcset="assets/02-twinh-profesionales-mobile.webp"/><img alt="Dos profesionales conversan mientras revisan una computadora portátil." decoding="async" height="933" loading="lazy" src="assets/02-twinh-profesionales.webp" width="1400"/></picture></div></div></div></section>
