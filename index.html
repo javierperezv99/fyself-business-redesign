@@ -480,6 +480,27 @@ a.btn { display:inline-block; text-align:center; text-decoration:none; }
 .slide-one .art .chip-b .chip-icon{flex-basis:64px;width:64px}
 @media(max-width:640px){.slide-one .art .chip-c .chip-icon{flex-basis:42px;width:42px}.slide-one .art .chip-b .chip-icon{flex-basis:50px;width:50px}}
 @media(max-width:360px){.slide-one .art .chip-c .chip-icon{flex-basis:36px;width:36px}.slide-one .art .chip-b .chip-icon{flex-basis:42px;width:42px}}
+/* FYMOUS y THE FYMOUS: marca encima del descriptor y tarjeta ligeramente más alta. */
+.slide-one .art .chip-c,
+.slide-one .art .chip-b{flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 11px;min-height:74px;text-align:center}
+.slide-one .art .chip-c .chip-icon{flex:0 0 30px;width:68px;height:30px}
+.slide-one .art .chip-b .chip-icon{flex:0 0 30px;width:82px;height:30px}
+.slide-one .art .chip-c .chip-text,
+.slide-one .art .chip-b .chip-text{width:100%;text-align:center}
+.slide-one .art .chip-c .chip-text>span,
+.slide-one .art .chip-b .chip-text>span{font-size:10px;line-height:1.1}
+@media(max-width:640px){
+  .slide-one .art .chip-c,.slide-one .art .chip-b{width:clamp(122px,42vw,152px);max-width:48%;min-width:0;min-height:66px;padding:5px 6px;gap:2px}
+  .slide-one .art .chip-c .chip-icon{flex-basis:24px;width:55px;height:24px}
+  .slide-one .art .chip-b .chip-icon{flex-basis:24px;width:65px;height:24px}
+  .slide-one .art .chip-c .chip-text>span,.slide-one .art .chip-b .chip-text>span{font-size:9px}
+  .slide-one .art .chip-c{top:5%;right:1%}
+  .slide-one .art .chip-b{right:1%;bottom:5%}
+}
+@media(max-width:360px){
+  .slide-one .art .chip-c .chip-icon{flex-basis:22px;width:47px;height:22px}
+  .slide-one .art .chip-b .chip-icon{flex-basis:22px;width:55px;height:22px}
+}
 /* Logos oficiales en las soluciones y alianzas; iconografía de pasos permanece funcional. */
 .slide-two .feature-icon .solution-logo{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;box-sizing:border-box;object-fit:contain;padding:3px}
 .slide-two .feature-icon.brand-logo-stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px}
