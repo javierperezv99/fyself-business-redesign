@@ -214,6 +214,12 @@
 .slide-six .access-art{pointer-events:none}
 @media(max-width:640px){.slide-six .access-card h3,.slide-six .access-card p{max-width:70%}}
 
+/* Prueba gradual en escritorio amplio; no modifica tablet ni móvil. */
+@media (min-width: 1420px) {
+  .site { max-width: 1800px; }
+  .slide-inner { max-width: 1680px; }
+}
+
 /* En escritorio, estas pantallas se ajustan al alto de la ventana para mostrarse completas al 100%. */
 .site.fit-slide { min-height:100vh; min-height:100dvh; }
 .site.fit-slide .carousel { min-height:0; }
