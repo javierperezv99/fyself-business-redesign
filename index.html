@@ -473,14 +473,14 @@ a.btn { display:inline-block; text-align:center; text-decoration:none; }
 @media(max-width:640px){.slide-one .art .chip-c .chip-icon{flex-basis:42px;width:42px}.slide-one .art .chip-b .chip-icon{flex-basis:50px;width:50px}}
 @media(max-width:360px){.slide-one .art .chip-c .chip-icon{flex-basis:36px;width:36px}.slide-one .art .chip-b .chip-icon{flex-basis:42px;width:42px}}
 /* Logos oficiales en las soluciones y alianzas; iconografía de pasos permanece funcional. */
-.slide-two .feature-icon .solution-logo{display:block;width:100%;height:100%;object-fit:contain;padding:3px}
+.slide-two .feature-icon .solution-logo{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;box-sizing:border-box;object-fit:contain;padding:3px}
 .slide-two .feature-icon.brand-logo-stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px}
 .slide-two .feature-icon.brand-logo-stack .solution-logo{width:100%;height:auto;max-height:18px;padding:0}
 .slide-three .partner .icon.brand-pair{display:flex;align-items:center;justify-content:flex-end;gap:3px;width:60px;height:22px;right:10px;top:8px;bottom:auto;opacity:.95}
-.slide-three .partner .icon.brand-pair img{display:block;width:20px;height:20px;object-fit:contain}
+.slide-three .partner .icon.brand-pair img{display:block;width:20px;height:20px;min-width:0;min-height:0;max-width:100%;max-height:100%;box-sizing:border-box;object-fit:contain}
 .slide-three .partner .icon.brand-pair img.partner-fymous{width:34px;height:12px}
 .slide-three .partner .icon.brand-single{display:grid;place-items:center;width:26px;height:26px;right:10px;top:8px;bottom:auto;font-size:0;opacity:.95}
-.slide-three .partner .icon.brand-single img{display:block;width:100%;height:100%;object-fit:contain}
+.slide-three .partner .icon.brand-single img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;box-sizing:border-box;object-fit:contain}
 .slide-five .project-logo{position:absolute;z-index:2;top:12px;right:12px;width:58px;height:58px;padding:5px;object-fit:contain;background:rgba(255,255,255,.94);border:1px solid rgba(226,231,244,.9);border-radius:14px;box-shadow:0 5px 14px rgba(18,34,100,.12)}
 @media(max-width:900px){.slide-five .project-logo{width:50px;height:50px;top:10px;right:10px}}
 @media(max-width:640px){.slide-five .project-logo{width:42px;height:42px;top:9px;right:9px}.slide-three .partner .icon.brand-pair{width:58px;height:20px;gap:2px;right:6px;top:7px;bottom:auto}.slide-three .partner .icon.brand-pair img{width:18px;height:18px}.slide-three .partner .icon.brand-pair img.partner-fymous{width:30px;height:10px}.slide-three .partner .icon.brand-single{width:24px;height:24px;right:7px;top:7px;bottom:auto}}
